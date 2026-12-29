@@ -1,0 +1,75 @@
+{
+  "description": "Historical desktop comparison. The repository CPU tool was not timed.",
+  "hardware": "NVIDIA GeForce RTX 4070 Ti",
+  "input": {
+    "width": 1716,
+    "height": 800,
+    "sha256": "a9683141156347119cbe4c3655eaf54ec6350c9c4742bcb318234ef033ad6c44",
+    "seed": 1
+  },
+  "sequential_runs_per_preset": 1,
+  "time_scope": "Process startup through export, excluding GUI and game",
+  "elapsed_time_ratio": 6.874775971608759,
+  "seconds_saved": 553.2324735000147,
+  "presets": {
+    "Forza Painter FH6 v1.9.7": {
+      "seconds": 647.4032940000034,
+      "preset": "Slow, conserve shapes",
+      "backend": "OpenCL",
+      "layers": 2500,
+      "partial_alpha_layers": 2494,
+      "export_sha256": "d867b6742ba26a955aa663ec9c42d1ab76e17470258becc6bc7770882bd77ca8",
+      "native_grid": "half",
+      "visible_art_RMSE_255": {
+        "integer": 16.65346874551366,
+        "half": 15.665060604697317,
+        "aa-integer": 15.858528225060313,
+        "aa-half": 14.91792092053065
+      },
+      "native": {
+        "visible_luma_SSIM": 0.7475203273675799,
+        "faces_RMSE_255": 19.20988277825158,
+        "strongest_edges_RMSE_255": 30.703187937005996,
+        "visible_art_on_white_RMSE_255": 16.712860004974292,
+        "quarter_frame_RMSE_255": 9.127215654234188,
+        "layers_past_frame": 120,
+        "clear_background_pixels_painted_above_10_percent": 1277,
+        "visible_pixels_left_blank": 474
+      }
+    },
+    "VHO Vinyl Shop 0.1.0-local.2": {
+      "seconds": 94.17082049998862,
+      "preset": "Balanced, edge priority",
+      "backend": "CUDA",
+      "layers": 2500,
+      "partial_alpha_layers": 0,
+      "export_sha256": "b5365f97c669af467b0d66b8930f8f5975f854b1ac013d61eee3f99555c8a795",
+      "native_grid": "integer",
+      "visible_art_RMSE_255": {
+        "integer": 15.972050284736785,
+        "half": 17.53133556376527,
+        "aa-integer": 14.814446003701114,
+        "aa-half": 16.297597613609046
+      },
+      "native": {
+        "visible_luma_SSIM": 0.757308055147438,
+        "faces_RMSE_255": 18.765798754862157,
+        "strongest_edges_RMSE_255": 29.600758134685872,
+        "visible_art_on_white_RMSE_255": 17.92632362176623,
+        "quarter_frame_RMSE_255": 9.169471886803873,
+        "layers_past_frame": 0,
+        "clear_background_pixels_painted_above_10_percent": 0,
+        "visible_pixels_left_blank": 1691
+      }
+    }
+  },
+  "shop_occlusion": {
+    "native_hidden": 11,
+    "hidden_on_all_five_grids": 3,
+    "changes_on_removing_native_hidden": {
+      "native": 0,
+      "half_pixel": 4,
+      "4x4_smoothed": 26
+    }
+  }
+}
