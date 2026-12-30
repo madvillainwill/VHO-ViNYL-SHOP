@@ -29,7 +29,16 @@ Vinyl Shop preserved the outer silhouette and scored better on faces and high-co
 
 ## Sampling changes the result
 
-Forza Painter samples at half pixels and this Vinyl Shop version samples at integers. At identical integer positions, Vinyl Shop had 4.09% lower visible-art error. At identical half-pixel positions, it had 11.91% higher error. The game's sample positions and the appearance of a placed vinyl still need a matched test.
+Forza Painter samples at half pixels and this Vinyl Shop version samples at integers. To compare them at the same positions, we redrew both saved stacks on each grid. The numbers below are visible-art RGB error on gray, on the same 0–255 scale as above.
+
+| Sample positions | Forza Painter | Vinyl Shop |
+| --- | ---: | ---: |
+| Integer | 16.653 | **15.972** |
+| Half pixel | **15.665** | 17.531 |
+| Integer with 4 × 4 smoothing | 15.859 | **14.814** |
+| Half pixel with 4 × 4 smoothing | **14.918** | 16.298 |
+
+Moving the grid by half a pixel flipped the result even with smoothing. Vinyl Shop had 4.09% lower error at integer positions and 11.91% higher error at half pixels before smoothing. To check which result better predicts the game, compare the same two designs at equal size on the same panel, especially around lettering and narrow gaps.
 
 ## Where to spend the next layer
 
