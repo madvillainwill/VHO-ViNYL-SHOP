@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Turn transparent PNG artwork into editable vinyl layers. Download the Windows preview or run the CPU painter from source.">
+<meta name="description" content="Turn transparent PNG artwork into editable vinyl layers. Extract the ZIP and open VHOVS.exe. CPU mode is included.">
 <title>VHO Vinyl Shop</title>
 <link rel="stylesheet" href="shop.css">
 </head>
@@ -12,15 +12,15 @@
 <main>
 <section class="hero">
 <div><p class="tag">Windows x64 <em>·</em> 1.0 · Build 25</p>
-<h1>Vinyl Shop<span>.</span></h1>
+<h1>VHO Vinyl Shop<span>.</span></h1>
 <p class="lead">Give faces, hands and lettering their own layer budgets. Export one aligned vinyl group from a transparent PNG.</p>
 <a class="cta" href="https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/download/v1.0.25/VHOVS-1.0-Build-25.zip">Download for Windows <b aria-hidden="true">↓</b></a>
-<p class="fine">Signed executable · 210 MiB · <a href="https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/tag/v1.0.25">Release notes</a></p>
+<p class="fine">Extract All → Open VHOVS.exe · 210 MiB · <a href="https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/tag/v1.0.25">Release notes</a></p>
 <details class="verify">
 <summary>Verify the download</summary>
 <p>Compare the ZIP’s SHA-256 with the value below. After extraction, check <strong>Properties → Digital Signatures</strong> on the EXE for <strong>vibecheck, LLC</strong>.</p>
 <code>71ee005105f298f9e4aa4a9c92543951ff9c9886db76c28d1ba274f4712f2c66</code>
-<p><a href="https://github.com/madvillainwill/VHO-Vinyl-Shop/blob/main/desktop.md#verify-the-download">PowerShell verification steps ↗</a></p>
+<p><a href="https://github.com/madvillainwill/VHO-Vinyl-Shop/blob/main/desktop.md#verify-the-download">Signature and optional hash checks ↗</a></p>
 </details>
 </div>
 <figure>
@@ -30,10 +30,10 @@
 <p class="fine" id="tip">Drag to inspect the sample one layer at a time.</p>
 </figure></section>
 <section id="start">
-<h2>First pass</h2>
+<h2>Your first vinyl</h2>
 <div class="steps">
-<article><span>01</span><h3>Open artwork</h3><p>Extract the ZIP and run <strong>VHOVS.exe</strong>. Try Sample or choose a PNG with a clear background.</p></article>
-<article><span>02</span><h3>Generate vinyl</h3><p>Start with 100 layers on Quick. Check the Vinyl and Edges views. Try Balanced for more detail.</p></article>
+<article><span>01</span><h3>Open artwork</h3><p>Open <strong>VHOVS.exe</strong> after extraction. Setup is automatic. Choose Sample or open a transparent PNG.</p></article>
+<article><span>02</span><h3>Generate vinyl</h3><p>Choose Quick, set 100 layers and click Generate vinyl. Check the Vinyl and Edges views. Try Balanced for more detail.</p></article>
 <article><span>03</span><h3>Keep both files</h3><p>Save the JSON for editing and the PNG for review. Inspect the design on light and dark paint before placing it.</p></article>
 </div>
 <article style="margin-bottom:32px">
@@ -41,13 +41,13 @@
 <p>Use the suggested areas or trace your own. Warmer colors mean more layers per visible pixel.</p>
 <a href="https://github.com/madvillainwill/VHO-Vinyl-Shop/blob/main/desktop.md#layer-heat-map"><img style="display:block;width:100%;max-width:960px;height:auto;margin:18px auto" src="examples/jojo-heatmap.png" alt="How two faces, three hands, the upper body and remaining artwork share 2,500 layers"></a>
 <p><a href="https://github.com/madvillainwill/VHO-Vinyl-Shop/blob/main/desktop.md#performance">Watch the 20.76-second RTX 4070 Ti render and compare CPU results ↗</a></p>
-<h3>Help test ViBECHECK Painter before launch</h3>
-<p>Painter is designed for low-end, midrange and high-end PCs. Test before the full release and you’ll get a credit in the Painter launcher. Tell us which name to use or ask to stay anonymous.</p>
-<p>Every bug report helps, even if it only happened once. <a href="https://github.com/madvillainwill/VHO-Vinyl-Shop/issues/new?template=bug-report.yml">Report a Painter bug</a> · <a href="https://discord.gg/JWDcbVCrRS">Join the Discord</a></p>
+<h3>Help test VHO Vinyl Shop</h3>
+<p>Pre-launch testers get a credit in the VHOVS launcher. Tell us which name to use or ask to stay anonymous.</p>
+<p>Every bug report helps, even if it only happened once. <a href="https://github.com/madvillainwill/VHO-Vinyl-Shop/issues/new?template=bug-report.yml">Report a VHOVS bug</a> · <a href="https://discord.gg/JWDcbVCrRS">Join the Discord</a></p>
 <p class="fine">Created by madvillainwill. Inspired by AE (A-Dawg) and Forza Painter. The standard importer comes from bvzrays and contributors. <a href="https://github.com/madvillainwill/VHO-Vinyl-Shop#credits">All credits ↗</a></p>
 </article>
 <details><summary>Before testing Import to FH6</summary><p>Use an ungrouped, disposable copy of a saved sphere template. Match the actual slot count and leave four slots for the boundary. Import changes the open group and has no automatic rollback. Save a confirmed result under a new name and reopen it. Discard interrupted edits without saving.</p><p>The import checks ran offline. A complete save and reload in the game still needs testing. <a href="https://github.com/madvillainwill/VHO-Vinyl-Shop/blob/main/desktop.md">Read the test guide ↗</a></p></details>
 </section>
-<footer><a href="https://github.com/madvillainwill/VHO-Vinyl-Shop/tree/main/benchmarks">2,500-layer GPU comparison ↗</a><a href="https://github.com/madvillainwill/VHO-Vinyl-Shop#run-the-cpu-painter">CPU source ↗</a><a href="https://madvillainwill.github.io/VHO-ViBECHECK-HORiZON-OVERHAUL/">Horizon Overhaul ↗</a></footer>
+<footer><a href="https://github.com/madvillainwill/VHO-Vinyl-Shop/tree/main/benchmarks">2,500-layer GPU comparison ↗</a><a href="https://github.com/madvillainwill/VHO-Vinyl-Shop/blob/main/DEVELOPMENT.md">CPU source ↗</a><a href="https://madvillainwill.github.io/VHO-ViBECHECK-HORiZON-OVERHAUL/">Horizon Overhaul ↗</a></footer>
 </main><script src="proof.js"></script>
 </body></html>
