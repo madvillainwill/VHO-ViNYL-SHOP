@@ -6,6 +6,7 @@ header,nav,footer,figcaption,.brand{display:flex;align-items:center;justify-cont
 header{padding:26px 0;border-bottom:1px solid var(--rule)}
 a{color:inherit;text-decoration:none}
 a:hover,summary:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .brand,.tag,figcaption,article span{font:700 14px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.07em}
 .brand{gap:.7em}.brand i{background:var(--accent);width:14px;height:21px;transform:skew(-24deg);box-shadow:6px 0 0 #0c0e15,10px 0 0 #ff567f;margin:0 10px 0 5px}
 .brand span,em{color:#ff678b}
@@ -24,7 +25,9 @@ figure{background:#171b26;border:1px solid #373d50;padding:12px 12px 18px;border
 #proof{background:repeating-conic-gradient(#353a4d 0% 25%,#292e40 0% 50%) 0/24px 24px;border-radius:10px}
 canvas{display:block;width:100%;height:auto}
 figcaption{padding:18px 12px 9px}
-input{accent-color:var(--accent);width:calc(100% - 24px);margin:0 12px;cursor:ew-resize}
+input{display:block;accent-color:var(--accent);width:calc(100% - 24px);margin:0 12px;min-height:28px;cursor:ew-resize}
+input:disabled{cursor:default}
+#tip button{border:1px solid var(--accent);border-radius:6px;background:transparent;color:var(--accent);font:inherit;padding:5px 10px;cursor:pointer}
 figure .fine{margin:6px 12px 0}
 #start{border-top:1px solid var(--rule);padding:43px 0 30px}
 h2{font-size:35px;letter-spacing:-.04em}
@@ -37,4 +40,10 @@ summary{cursor:pointer;font-weight:650}
 .verify{padding:0;background:none;margin-top:8px;font-size:14px}
 .verify code{display:block;overflow-wrap:anywhere;user-select:all;font-size:13px;line-height:1.7;max-width:36ch;color:var(--accent)}
 footer{flex-wrap:wrap;justify-content:flex-start;padding:16px 0 55px;gap:15px 32px;color:#cbd1e4}
+@media(pointer:coarse){
+  input,#tip button,summary,header a,footer a{min-height:44px}
+  header a,footer a{display:flex;align-items:center}
+  summary{padding:10px 0}
+}
+@media(forced-colors:active){:focus-visible{outline-color:Highlight}.cta{border:1px solid LinkText}}
 @media(max-width:790px){.hero,.steps{grid-template-columns:1fr}.hero{gap:36px;padding-top:42px}figure{width:100%;max-width:570px}nav a:first-child{display:none}.brand,nav,.tag{font-size:13px}.steps{gap:24px}header{padding:18px 0}.fine{font-size:13px}}
