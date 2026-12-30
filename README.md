@@ -6,6 +6,14 @@
 
 **First try** — Extract the ZIP, open **ViBECHECK Painter.exe** and choose **Sample → Quick → 100 layers → Generate vinyl**. Check the edges before increasing the budget. CPU mode works without a dedicated NVIDIA card.
 
+## Help test ViBECHECK Painter before launch
+
+Vinyl Shop’s ViBECHECK Painter is designed for low-end, midrange and high-end PCs. **If you help test before the full release, you’ll get a credit in the Painter launcher.** Tell us the name you’d like us to use, or let us know if you’d prefer to stay anonymous.
+
+Every bug report helps, even if it only happened once. Tell us which version, layer budget and CPU or GPU mode you used. PC specs and screenshots are welcome.
+
+**[Report a Painter bug](https://github.com/madvillainwill/VHO-Vinyl-Shop/issues/new?template=bug-report.yml)** · [Join the Discord](https://discord.gg/JWDcbVCrRS)
+
 ## One design, one layer budget
 
 I used to split the artwork in Photoshop, render the pieces separately and line them back up in the game. I built Vinyl Shop to keep those decisions in one place.
