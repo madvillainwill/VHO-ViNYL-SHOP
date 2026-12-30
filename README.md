@@ -1,14 +1,30 @@
 # VHO Vinyl Shop
 
-Turn a transparent PNG into a stack of opaque, rotated ellipses. The painter exports editable JSON and redraws the preview from that file on a transparent canvas. If a stroke misses part of your artwork, the gap stays visible.
+**Turn a transparent PNG into one editable vinyl group.** Choose where the detail goes, preview the actual layers and export a single JSON file. Created by **madvillainwill**.
 
-**[Download the Windows preview](https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/download/v0.3.0-experimental.1/VHO-Vinyl-Shop-0.3.0-experimental.1-win-x64.zip)** · [Interactive sample](https://madvillainwill.github.io/VHO-Vinyl-Shop/) · [Changelog](CHANGELOG.md)
+**[Download the Windows preview](https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/download/v0.4.0-experimental.1/VHO-Vinyl-Shop-0.4.0-experimental.1-win-x64.zip)** · [Illustrated guide](desktop.md) · [Interactive sample](https://madvillainwill.github.io/VHO-Vinyl-Shop/) · [Changelog](CHANGELOG.md)
 
-Extract the ZIP and run **ViBECHECK Painter.exe**. Choose **Sample** for a first pass. The desktop app adds a visual preview, pause and resume, optional CUDA generation and **Import to FH6**. Import affects the open group and has no automatic rollback. Use a disposable template copy and read the [Windows test guide](desktop.md) before trying it. A live save and reload still needs verification.
+**First try** — Extract the ZIP, open **ViBECHECK Painter.exe** and choose **Sample → Quick → 100 layers → Generate vinyl**. Check the edges before increasing the budget. CPU mode works without a dedicated NVIDIA card.
+
+## One design, one layer budget
+
+I used to split the artwork in Photoshop, render the pieces separately and line them back up in the game. I built Vinyl Shop to keep those decisions in one place.
+
+![The heat map shows two suggested faces, three hands and a hand-drawn upper body region sharing 2,500 layers](docs/examples/jojo-heatmap.png)
+
+**Start with the suggestions.** Here the app found both faces and three hands. I drew one more outline around the upper body. The faces got 1,000 layers, hands and upper body got 1,000, and 500 went to the rest. [See how to change the split](desktop.md#layer-heat-map).
+
+## Watch the render in real time
+
+![Actual Vinyl Shop progress from Generate through the finished 2,500-layer illustration at 20.76 seconds](docs/examples/jojo-live.gif)
+
+**20.76 seconds for this 1,716 × 800 image.** The app recorded its preview at real speed on a GeForce RTX 4070 Ti with 12 GB VRAM, Ryzen 7 5800X and 32 GB RAM on Windows 11. The clock covers generation, 12 detail passes and saving. Selecting areas and importing into the game are separate. [See CPU results, timing and limitations](desktop.md#performance).
+
+**For FH6 import**, first save a disposable copy of your template. The importer changes the open group and has no automatic rollback. [Follow the import steps](desktop.md#optional-fh6-import). A live save and reload still needs verification.
 
 ## Run the CPU painter
 
-This repository includes the CPU generator and preview renderer. Use Python 3.10 or newer with NumPy and Pillow. From the repository folder on Windows, run the following in PowerShell.
+**For command-line users.** The source here includes the CPU generator and preview renderer. Use the Windows download for the heat map, optional CUDA and FH6 import. Use Python 3.10 or newer with NumPy and Pillow. From the repository folder on Windows, run the following in PowerShell.
 
 ```powershell
 python -m venv .venv
@@ -33,6 +49,8 @@ Use Balanced to spend more search time on a detailed pass.
 
 ## Check a saved design
 
+**Use this for small lettering and narrow gaps.** The preview redraws the exported layers on a clear canvas.
+
 To see exactly what the layer file contributes, redraw it without the original PNG. Use a new output name each time.
 
 ```powershell
@@ -44,10 +62,21 @@ The first image uses the CPU painter’s usual sample positions. The second move
 
 ## What the tests cover
 
-The tests use generated fixtures to check transparency, geometry, repeatability and export behavior. Run them with the same environment.
+**For contributors.** The tests use generated fixtures to check transparency, geometry, repeatability and export behavior. Run them with the same environment.
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
 The [2,500-layer desktop comparison](benchmarks/README.md) breaks down time, edge detail and missed pixels for two GPU presets on an RTX 4070 Ti. The timings apply to those desktop builds. The command-line tool runs on the CPU, stops at file export and has no game dependency. The Windows preview is distributed separately through Releases.
+
+## Credits
+
+I built VHO Vinyl Shop to make vinyl creation easier at every skill level. [AE (A-Dawg)](https://github.com/forza-painter/forza-painter) showed me what was possible with the original Forza Painter and laid the groundwork for this project.
+
+- **bvzrays and contributors** maintain [Forza Painter FH6](https://github.com/bvzrays/forza-painter-fh6/releases/tag/v1.9.7). Vinyl Shop uses its standard import workflow and unmodified v1.9.7 backend.
+- **Sam Twidale** created geometrize-lib and **Michael Fogleman** created [Primitive](https://github.com/fogleman/primitive). Both are part of Painter’s history.
+- **神龟** created the GPU/OpenCL generator in the upstream project. **heyitshestia / Kloudy** created its custom importer. Vinyl Shop uses the standard import path.
+- **DeepGHS** provides the [anime face](https://huggingface.co/deepghs/anime_face_detection) and [hand](https://huggingface.co/deepghs/anime_hand_detection) models. They run locally with ONNX Runtime.
+
+The Windows ZIP includes the software and model notices in `THIRD-PARTY-NOTICES.txt`.
