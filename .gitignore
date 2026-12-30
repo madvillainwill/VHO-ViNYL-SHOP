@@ -6,3 +6,17 @@ __pycache__/
 /outputs/
 layers.json
 preview.png
+
+# Personal artwork, desktop projects and their recovery records
+/artwork.png
+/replay*.png
+/Projects/
+source.png
+layers.jsonl
+project.json
+partial.json
+vinyl.json
+
+# Locally extracted Windows downloads
+/VHO Vinyl Shop/
+/VHO-Vinyl-Shop-*-win-x64.zip
