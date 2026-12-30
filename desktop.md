@@ -77,4 +77,12 @@ Coverage counts painted source pixels, not color accuracy. Small features can st
 
 The Windows package includes the standard import workflow and unmodified backend from [Forza Painter FH6 v1.9.7](https://github.com/bvzrays/forza-painter-fh6/releases/tag/v1.9.7). See `THIRD-PARTY-NOTICES.txt` in the ZIP for credits and license texts.
 
-[Report an issue](https://github.com/madvillainwill/VHO-Vinyl-Shop/issues/new) with the version, layer budget, processor, steps and observed result. Leave account details, game saves and other players' names out of reports.
+## Help test ViBECHECK Painter before launch
+
+Vinyl Shop’s ViBECHECK Painter is designed for low-end, midrange and high-end PCs. **If you help test before the full release, you’ll get a credit in the Painter launcher.** Tell us the name you’d like us to use, or let us know if you’d prefer to stay anonymous.
+
+Every bug report helps, even if it only happened once. Tell us which version, layer budget and CPU or GPU mode you used. PC specs and screenshots are welcome.
+
+**[Report a Painter bug](https://github.com/madvillainwill/VHO-Vinyl-Shop/issues/new?template=bug-report.yml)** · [Join the Discord](https://discord.gg/JWDcbVCrRS)
+
+Leave account details, game saves and other players’ names out of public reports.
