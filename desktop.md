@@ -1,6 +1,25 @@
 # First Windows test
 
-[Download the signed Windows preview](https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/download/v0.3.0-experimental.1/VHO-Vinyl-Shop-0.3.0-experimental.1-win-x64.zip) and extract the entire archive. Run **ViBECHECK Painter.exe**. The first launch prepares a local runtime. The application works without the game for artwork generation and export.
+[Download the signed Windows preview](https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/download/v0.3.0-experimental.1/VHO-Vinyl-Shop-0.3.0-experimental.1-win-x64.zip) and extract the entire archive. The first launch prepares a local runtime. You can generate and export artwork with the game closed.
+
+## Verify the download
+
+Open PowerShell in the folder containing the ZIP. For **0.3.0 Experimental 1**, the following check should return `True`.
+
+```powershell
+$zip = '.\VHO-Vinyl-Shop-0.3.0-experimental.1-win-x64.zip'
+(Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -eq 'ae5d93dfc562410e308a1f5f9043d4f543d8bac405bab171905daba45a815515'
+```
+
+Open PowerShell in the extracted folder that contains **ViBECHECK Painter.exe**. Check the publisher before you start the app.
+
+```powershell
+$signature = Get-AuthenticodeSignature -LiteralPath '.\ViBECHECK Painter.exe'
+$signature.Status
+$signature.SignerCertificate.Subject
+```
+
+Look for **Valid** and **vibecheck, LLC**. If the hash or signature differs, leave the file closed and check which release you downloaded.
 
 ## Make a design
 
