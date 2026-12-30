@@ -2,9 +2,11 @@
 
 **Turn a transparent PNG into one editable vinyl group.** Choose where the detail goes, preview the actual layers and export a single JSON file. Created by **madvillainwill**.
 
-**[Download the Windows preview](https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/download/v0.4.0-experimental.1/VHO-Vinyl-Shop-0.4.0-experimental.1-win-x64.zip)** · [Illustrated guide](desktop.md) · [Interactive sample](https://madvillainwill.github.io/VHO-Vinyl-Shop/) · [Changelog](CHANGELOG.md)
+**[Download the Windows preview](https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/download/v1.0.25/VHOVS-1.0-Build-25.zip)** · [Illustrated guide](desktop.md) · [Interactive sample](https://madvillainwill.github.io/VHO-Vinyl-Shop/) · [Changelog](CHANGELOG.md)
 
-**First try** — Extract the ZIP, open **ViBECHECK Painter.exe** and choose **Sample → Quick → 100 layers → Generate vinyl**. Check the edges before increasing the budget. CPU mode works without a dedicated NVIDIA card.
+**Build 25** adds artwork preparation, versioned effects and paused recovery. The library checks each preview against its layers and remembers confirmed imports after a restart.
+
+**First try** — Extract the ZIP, open **VHOVS.exe** and choose **Sample → Quick → 100 layers → Generate vinyl**. Check the edges before increasing the budget. CPU mode works without a dedicated NVIDIA card.
 
 ## Help test ViBECHECK Painter before launch
 

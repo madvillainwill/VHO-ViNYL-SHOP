@@ -1,22 +1,24 @@
 # Vinyl Shop for Windows
 
-[Download the signed Windows preview](https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/download/v0.4.0-experimental.1/VHO-Vinyl-Shop-0.4.0-experimental.1-win-x64.zip) and extract the entire archive. The first launch prepares a local runtime. You can generate and export artwork with the game closed.
+[Download the signed Windows preview](https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/download/v1.0.25/VHOVS-1.0-Build-25.zip) and extract the entire archive. The first launch prepares a local runtime. You can generate and export artwork with the game closed.
+
+Use **Prepare** to crop or clean the source. Save a new PNG and choose **Use for render**. Save & Exit keeps a paused copy. After a transfer, verify the in-game group before confirming an uncertain result.
 
 ## Verify the download
 
 **Before your first launch**, check the ZIP and publisher. If either differs, download a fresh copy from Releases.
 
-Open PowerShell in the folder containing the ZIP. For **0.4.0 Experimental 1**, the following check should return `True`.
+Open PowerShell in the folder containing the ZIP. For **1.0 Build 25**, the following check should return `True`.
 
 ```powershell
-$zip = '.\VHO-Vinyl-Shop-0.4.0-experimental.1-win-x64.zip'
-(Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -eq '2f43c99f4a0a6c99211084a0d10fcc39f9a0d4a616524f9251f684f4fc1caf57'
+$zip = '.\VHOVS-1.0-Build-25.zip'
+(Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -eq '71ee005105f298f9e4aa4a9c92543951ff9c9886db76c28d1ba274f4712f2c66'
 ```
 
-Open PowerShell in the extracted folder that contains **ViBECHECK Painter.exe**. Check the publisher before you start the app.
+Open PowerShell in the extracted folder that contains **VHOVS.exe**. Check the publisher before you start the app.
 
 ```powershell
-$signature = Get-AuthenticodeSignature -LiteralPath '.\ViBECHECK Painter.exe'
+$signature = Get-AuthenticodeSignature -LiteralPath '.\VHOVS.exe'
 $signature.Status
 $signature.SignerCertificate.Subject
 ```

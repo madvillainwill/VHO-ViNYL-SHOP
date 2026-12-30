@@ -1,22 +1,14 @@
 # Changelog
 
+## 1.0 Build 25
+
+- Prepare artwork with crop, resize, flips, grayscale, brush cleanup and background cutout. Save a new PNG before rendering.
+- Resume a paused design and adjust Finish effects on a separate version. The library checks that each preview matches its layers.
+- Recovery remembers confirmed imports. Check the actual in-game group before confirming any uncertain transfer.
+- Diagnostics use shorter temporary paths to prevent a startup failure during checks.
+
+Windows needs compatible HEIF and HEVC codecs for HEIC files. CPU diagnostics, recovery after interruption and simulated import tracking passed. Live import, in-game save and GPU behavior on this revision still need testing.
+
 ## 0.4.0-experimental.1
 
-The Windows app can suggest anime faces and hands, accept box and lasso selections, and allocate one layer budget across the whole design. The new heat map shows layers per visible pixel. The project saves the area plan for recovery.
-
-Quick start opens locally. The [illustrated guide](desktop.md) covers the controls, GPU and CPU results, and the limits of offline import tests. The source CLI remains CPU-only.
-
-## 0.3.0-experimental.1
-
-The first Windows preview combines a layer generator, transparent preview and optional FH6 import. The repository also provides a standalone CPU command-line tool.
-
-| Feature | Checked offline | Still needs testing |
-| --- | --- | --- |
-| PNG to vinyl | Replay, alpha boundaries and layer export | Fine details against light and dark paint |
-| Pause, resume and timer | Saved progress, recovery checks and elapsed-time behavior | Long projects on different Windows setups |
-| CPU and CUDA selection | CPU fallback and startup with a compatible RTX 4070 Ti runtime | Performance on additional compatible systems |
-| Import to FH6 | Template budgets, standard shape validation, backend identity, simulated interruption and completion | Import a disposable template, save as a new group and reopen it in the game |
-
-The desktop ZIP includes a signed application and dependency notices. The [GPU comparison](benchmarks/README.md) covers an earlier build and a single illustration.
-
-[Windows instructions](desktop.md)
+The previous preview introduced areas and the layer heat map. [Earlier notes](https://github.com/madvillainwill/VHO-Vinyl-Shop/blob/73cae47b53138632aee9afde5b8ef51315a7eb41/CHANGELOG.md)
