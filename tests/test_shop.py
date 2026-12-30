@@ -126,6 +126,19 @@ class ShopTests(unittest.TestCase):
             self.source, save_all=True, append_images=[Image.new("RGBA", (32, 32), "blue")])
         self.check_rejection()
 
+    def test_damaged_chunks_stop_before_fitting(self):
+        png = self.source.read_bytes()
+        # Corrupt the CRC after IDAT without changing the compressed pixels.
+        tag = png.index(b"IDAT")
+        crc = tag + 4 + int.from_bytes(png[tag-4:tag], "big")
+        bad_crc = png[:crc] + bytes([png[crc] ^ 1]) + png[crc+1:]
+        for data in (png[:-12], png[:-1], png[:-1] + b"\x00", bad_crc):
+            with self.subTest(length=len(data)), patch.object(shop, "fit") as fit:
+                self.source.write_bytes(data)
+                self.check_rejection("--layers", "1")
+                fit.assert_not_called()
+                self.assertEqual(self.source.read_bytes(), data)
+
 
 if __name__ == "__main__":
     unittest.main()

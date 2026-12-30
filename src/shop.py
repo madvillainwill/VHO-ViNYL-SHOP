@@ -17,13 +17,21 @@ QUALITIES = ("Quick", "Balanced")
 
 
 def read_target(path):
-    with Image.open(path, formats=("PNG",)) as image:
-        w, h = image.size
-        if max(w, h) > art.MAX_SIDE or w * h > MAX_PIXELS:
-            raise ValueError(f"Use a PNG up to {art.MAX_SIDE} pixels per side and {MAX_PIXELS:,} pixels total.")
-        if image.is_animated:
-            raise ValueError("Choose a single-frame PNG.")
-        return np.asarray(image.convert("RGBA"))
+    with Path(path).open("rb") as stream:
+        with Image.open(stream, formats=("PNG",)) as image:
+            w, h = image.size
+            if max(w, h) > art.MAX_SIDE or w * h > MAX_PIXELS:
+                raise ValueError(f"Use a PNG up to {art.MAX_SIDE} pixels per side and {MAX_PIXELS:,} pixels total.")
+            if image.is_animated:
+                raise ValueError("Choose a single-frame PNG.")
+            image.verify()
+        # Pillow verifies IDAT checksums but stops at the IEND chunk header.
+        stream.seek(-12, os.SEEK_END)
+        if stream.read(12) != b"\0\0\0\0IEND\xaeB\x60\x82":
+            raise ValueError("Missing or damaged PNG end marker. Export the artwork again.")
+        stream.seek(0)
+        with Image.open(stream, formats=("PNG",)) as image:
+            return np.asarray(image.convert("RGBA"))
 
 
 def fit(target, layers, quality):
