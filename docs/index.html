@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Turn transparent PNG artwork into editable vinyl layers. Download the Windows preview or run the CPU painter from source.">
+<title>VHO Vinyl Shop</title>
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header><a href="./" class="brand"><i aria-hidden="true"></i> VHO <span> / </span> VINYL SHOP</a><nav><a href="#start">Quick start</a><a href="https://github.com/madvillainwill/VHO-Vinyl-Shop">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><p class="tag">Windows x64 <em>·</em> Experimental 0.3.0</p>
+<h1>Vinyl Shop<span>.</span></h1>
+<p class="lead">Turn a transparent PNG into editable vinyl layers. Check the edges, save the JSON and take a preview with you.</p>
+<a class="cta" href="https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/download/v0.3.0-experimental.1/VHO-Vinyl-Shop-0.3.0-experimental.1-win-x64.zip">Download for Windows <b aria-hidden="true">↓</b></a>
+<p class="fine">Signed executable · 119 MiB · <a href="https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/tag/v0.3.0-experimental.1">Release notes</a></p>
+</div>
+<figure>
+<div id="proof"><canvas width="512" height="320" aria-label="The VH sample badge, reconstructed from fitted ellipses"></canvas></div>
+<figcaption><label for="amount">Layers drawn</label><output for="amount" id="count">420 / 420</output></figcaption>
+<input type="range" id="amount" min="0" max="420" value="420" disabled>
+<p class="fine" id="tip">Drag to inspect the sample one layer at a time.</p>
+</figure></section>
+<section id="start">
+<h2>First pass</h2>
+<div class="steps">
+<article><span>01</span><h3>Open artwork</h3><p>Extract the ZIP and run <strong>ViBECHECK Painter.exe</strong>. Try Sample or choose a PNG with a clear background.</p></article>
+<article><span>02</span><h3>Generate vinyl</h3><p>Start with 100 layers on Quick. Check the Vinyl and Edges views. Try Balanced for more detail.</p></article>
+<article><span>03</span><h3>Keep both files</h3><p>Save the JSON for editing and the PNG for review. Inspect the design on light and dark paint before placing it.</p></article>
+</div>
+<details><summary>Before testing Import to FH6</summary><p>Use an ungrouped, disposable copy of a saved sphere template. Match the actual slot count and leave four slots for the boundary. Import changes the open group and has no automatic rollback. Save a confirmed result under a new name and reopen it. Discard interrupted edits without saving.</p><p>The import checks ran offline. A complete save and reload in the game still needs testing. <a href="https://github.com/madvillainwill/VHO-Vinyl-Shop/blob/main/desktop.md">Read the test guide ↗</a></p></details>
+</section>
+<footer><a href="https://github.com/madvillainwill/VHO-Vinyl-Shop/tree/main/benchmarks">2,500-layer GPU comparison ↗</a><a href="https://github.com/madvillainwill/VHO-Vinyl-Shop#run-the-cpu-painter">CPU source ↗</a><a href="https://madvillainwill.github.io/VHO-ViBECHECK-HORiZON-OVERHAUL/">Horizon Overhaul ↗</a></footer>
+</main><script src="proof.js"></script>
+</body></html>
