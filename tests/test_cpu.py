@@ -97,6 +97,24 @@ class CpuTests(unittest.TestCase):
         alt[t[...,3]<128,:3]=255
         self.assertEqual(fit(Engine(t,quality='Quick')),fit(Engine(alt,quality='Quick')))
 
+    def test_rotated_stroke_preserves_a_single_clear_pixel(self):
+        # Both ellipses have the same bounding box. Only one covers the gap.
+        target = np.full((21, 21, 4), 255, dtype=np.uint8)
+        target[14, 14, 3] = 127
+        engine = Engine(target)
+        across, beside = [10, 10, 8, 1, 45], [10, 10, 8, 1, 135]
+        gains, _ = engine._score(np.array([across, beside]))
+        self.assertEqual(gains[0], -np.inf)
+        self.assertGreater(gains[1], 0)
+        error, prefix = engine.error.copy(), engine.prefix.copy()
+        stroke = dict(type=16, color=[255] * 4, data=across)
+        with self.assertRaisesRegex(ValueError, "silhouette"):
+            engine.apply(stroke)
+        np.testing.assert_array_equal(engine.error, error)
+        np.testing.assert_array_equal(engine.prefix, prefix)
+        engine.apply(dict(stroke, data=beside))
+        self.assertAlmostEqual(float((error - engine.error).sum()), float(gains[1]))
+
     def test_validation(self):
         t=fixture()
         for w in [np.full((64,64),np.nan),np.zeros((20,64)),np.full((64,64),-1)]:
