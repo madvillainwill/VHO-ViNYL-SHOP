@@ -31,6 +31,17 @@ Use Balanced to spend more search time on a detailed pass.
 | Layer budget | Choose 1–2,996 ellipses. Fitting can finish early when it finds no useful stroke. |
 | Image size | Up to 4,194,304 pixels in total and 8,192 pixels per side. |
 
+## Check a saved design
+
+To see exactly what the layer file contributes, redraw it without the original PNG. Use a new output name each time.
+
+```powershell
+.\.venv\Scripts\python.exe src/art.py out/layers.json replay.png
+.\.venv\Scripts\python.exe src/art.py out/layers.json replay-half.png --offset 0.5
+```
+
+The first image uses the CPU painter’s usual sample positions. The second moves the samples by half a pixel on both axes. Compare small lettering and gaps between strokes. If a detail disappears, give it a little more width in the artwork. The second image is a sensitivity check. The game's sampling still needs a live comparison.
+
 ## What the tests cover
 
 The tests use generated fixtures to check transparency, geometry, repeatability and export behavior. Run them with the same environment.
