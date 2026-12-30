@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0-experimental.1
+
+The Windows app can suggest anime faces and hands, accept box and lasso selections, and allocate one layer budget across the whole design. The new heat map shows layers per visible pixel. The project saves the area plan for recovery.
+
+Quick start opens locally. The [illustrated guide](desktop.md) covers the controls, GPU and CPU results, and the limits of offline import tests. The source CLI remains CPU-only.
+
 ## 0.3.0-experimental.1
 
 The first Windows preview combines a layer generator, transparent preview and optional FH6 import. The repository also provides a standalone CPU command-line tool.
