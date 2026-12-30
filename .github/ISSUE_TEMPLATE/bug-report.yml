@@ -1,10 +1,10 @@
-name: Report a ViBECHECK Painter bug
+name: Report a VHOVS bug
 description: Tell us what happened on your PC, even if it only happened once.
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for testing Vinyl Shop (ViBECHECK Painter)! Every bug report helps. **This report is public.** Remove personal information from text and screenshots. Please leave out saves and account details.
+        Thanks for testing VHO Vinyl Shop! Every bug report helps. **This report is public.** Remove personal information from text and screenshots. Please leave out saves and account details.
         Prefer to chat? [Join the Discord](https://discord.gg/JWDcbVCrRS).
   - type: textarea
     id: problem
@@ -17,8 +17,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Painter version
-      placeholder: "e.g. 0.4.0 experimental 1"
+      label: VHOVS version
+      placeholder: "e.g. 1.0 Build 25"
   - type: textarea
     id: steps
     attributes:
