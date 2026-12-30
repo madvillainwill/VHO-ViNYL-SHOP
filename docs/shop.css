@@ -34,5 +34,7 @@ article p,details p{color:var(--muted)}
 details{background:#171b26;padding:16px 22px;border-radius:10px}
 details p{margin:12px 0;max-width:80ch}
 summary{cursor:pointer;font-weight:650}
+.verify{padding:0;background:none;margin-top:8px;font-size:14px}
+.verify code{display:block;overflow-wrap:anywhere;user-select:all;font-size:13px;line-height:1.7;max-width:36ch;color:var(--accent)}
 footer{flex-wrap:wrap;justify-content:flex-start;padding:16px 0 55px;gap:15px 32px;color:#cbd1e4}
 @media(max-width:790px){.hero,.steps{grid-template-columns:1fr}.hero{gap:36px;padding-top:42px}figure{width:100%;max-width:570px}nav a:first-child{display:none}.brand,nav,.tag{font-size:13px}.steps{gap:24px}header{padding:18px 0}.fine{font-size:13px}}
