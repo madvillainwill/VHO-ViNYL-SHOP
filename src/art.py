@@ -4,8 +4,10 @@ Colors stay in byte-encoded RGB space. Canvas storage is premultiplied float32
 RGBA in [0,1]. The transparent header contributes no pixels and only the output
 conversion produces straight RGBA. No car color, source image or mask is baked in.
 """
+import argparse
 import json
 import math
+import os
 from pathlib import Path
 
 import numpy as np
@@ -208,3 +210,48 @@ def raster(w, h, body, pad=0, offset=0.0):
     for shape in body:
         _draw(canvas, shape, offset, pad)
     return rgba(canvas)
+
+
+def replay(source, destination, offset=0.0):
+    """Redraw a saved stack into a new PNG without opening the original artwork."""
+    destination = Path(destination)
+    if destination.suffix.lower() != ".png":
+        raise ValueError("Choose a .png output file.")
+    if os.path.lexists(destination):
+        raise FileExistsError("Choose a new PNG name. The output already exists.")
+    w, h, body = load_json(source)
+    preview = raster(w, h, body, offset=offset)
+    created = None
+    try:
+        with destination.open("xb") as output:
+            created = os.fstat(output.fileno())
+            preview.save(output, format="PNG")
+    except BaseException:
+        try:
+            if created and os.path.samestat(created, destination.lstat()):
+                destination.unlink()
+        except FileNotFoundError:
+            pass
+        raise
+    return w, h, len(body)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Redraw saved vinyl layers as an RGBA PNG.")
+    parser.add_argument("source", type=Path, metavar="LAYERS.json")
+    parser.add_argument("destination", type=Path, metavar="OUTPUT.png",
+                        help="New PNG name in an existing folder")
+    parser.add_argument("--offset", type=float, choices=(0.0, 0.5), default=0.0,
+                        help="Sample at integer coordinates (default) or half a pixel farther on both axes")
+    args = parser.parse_args(argv)
+    try:
+        w, h, count = replay(args.source, args.destination, args.offset)
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
+    except MemoryError:
+        parser.error("Insufficient memory. Try a smaller canvas.")
+    print(f"Saved {w} x {h} PNG from {count} layers.")
+
+
+if __name__ == "__main__":
+    main()

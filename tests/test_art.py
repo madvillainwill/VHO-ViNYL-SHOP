@@ -1,10 +1,12 @@
 """Synthetic renderer regression tests."""
 import json
 import math
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 from PIL import Image
@@ -147,6 +149,46 @@ class Renderer(unittest.TestCase):
 
     def test_interrupted_checkpoint(self):
         self.assertIsNone(self.stack(BG, dict(ellipse(), score=None))[2][0]["score"])
+
+    def test_replay_command_from_json_alone(self):
+        self.stack(BG, ellipse([8, 8, 1, 1, 0]))
+        original = self.json.read_bytes()
+        for args, pixels in [([], 5), (["--offset", "0.5"], 4)]:
+            png = self.json.with_name(f"test {pixels}.png")
+            result = subprocess.run(
+                [sys.executable, "-B", str(ROOT / "src" / "art.py"), str(self.json), str(png), *args],
+                cwd=self.json.parent, capture_output=True, timeout=30,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            with Image.open(png) as image:
+                self.assertEqual(image.mode, "RGBA")
+                self.assertEqual(image.getpixel((8, 8)), tuple(RED))
+                self.assertEqual(np.count_nonzero(np.asarray(image)[..., 3]), pixels)
+            self.assertEqual(self.json.read_bytes(), original)
+
+    def test_replay_refuses_bad_stack_and_existing_output(self):
+        png = self.json.with_suffix(".png")
+        self.json.write_bytes(b'{"shapes": [')
+        with self.assertRaises(ValueError):
+            art.replay(self.json, png)
+        self.assertFalse(png.exists())
+        self.stack(BG)
+        with self.assertRaises(ValueError):
+            art.replay(self.json, self.json)
+        png.write_bytes(b"other artwork")
+        with self.assertRaises(FileExistsError):
+            art.replay(self.json, png)
+        self.assertEqual(png.read_bytes(), b"other artwork")
+
+    def test_failed_replay_keeps_original_and_discards_partial_png(self):
+        self.stack(BG, ellipse())
+        original = self.json.read_bytes()
+        png = self.json.with_suffix(".png")
+        with patch.object(Image.Image, "save", side_effect=OSError("full disk")):
+            with self.assertRaisesRegex(OSError, "full disk"):
+                art.replay(self.json, png)
+        self.assertEqual(self.json.read_bytes(), original)
+        self.assertFalse(png.exists())
 
 
 if __name__ == "__main__":
