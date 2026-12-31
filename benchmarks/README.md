@@ -1,19 +1,19 @@
-# VHO Vinyl Shop and Forza Painter at 2,500 layers
+# VHO - ViNYL SHOP and Forza Painter at 2,500 layers
 
-In a single 2,500-layer comparison on an RTX 4070 Ti, VHOVS finished in **1 minute 34 seconds**. Forza Painter took **10 minutes 47 seconds**. The difference was 9 minutes 13 seconds for that image.
+I ran the same picture through both on an RTX 4070 Ti. ViNYL SHOP took **1 minute 34 seconds** and Forza Painter took **10 minutes 47 seconds**. That was an early build, 0.1.0. For current times, see the [front page](../README.md#how-long-it-takes).
 
-Both runs used the same 1,716 × 800 transparent illustration, seed 1 and a budget of 2,500 rotated ellipses. The clock ran from process launch through file export. It excludes editing, importing, and time in the game. The runs were sequential, with one measurement per preset.
+Both used the same 1,716 × 800 transparent illustration, seed 1 and 2,500 rotated ellipses. I timed from launch to the saved file, so editing and importing aren’t counted. It’s one run each, one after the other.
 
 | Desktop generator | Preset and backend | Time | Semitransparent layers |
 | --- | --- | ---: | ---: |
 | [Forza Painter FH6 v1.9.7](https://github.com/bvzrays/forza-painter-fh6/releases/tag/v1.9.7) | Slow, conserve shapes, OpenCL | 647.403 s | 2,494 |
-| VHO Vinyl Shop 0.1.0-local.2 | Balanced, edge priority, CUDA | 94.171 s | 0 |
+| VHO - ViNYL SHOP 0.1.0-local.2 | Balanced, edge priority, CUDA | 94.171 s | 0 |
 
-That works out to **85.45% less elapsed time**. The two presets do different amounts of work. Forza Painter starts with 220,000 samples. VHOVS starts with 1,536 candidates, keeps 20 and refines them in rounds. The latter also uses opaque strokes. Those differences prevent attributing the speedup to CUDA alone. The CPU tool in this repository has its own search budget and was outside this comparison.
+That’s **85.45% less time**, but it isn’t a straight race. Forza Painter starts with 220,000 samples. VHOVS starts with 1,536, keeps the best 20 and refines those, and its layers are all solid. So the GPU code alone doesn’t explain the gap. The CPU tool in this repo wasn’t part of the comparison.
 
 ## Where the extra time helped
 
-Each renderer started on a blank transparent canvas. A second renderer independently reproduced both native previews with zero differing pixels. RGB root-mean-square error measures color differences on a 0–255 scale. Lower values are better. Luma structural similarity measures local structure, with 1 indicating an exact match.
+I redrew both results with a separate renderer and they matched the original previews pixel for pixel. RGB error is root-mean-square on a 0–255 scale, and lower is better. For structural similarity, 1 is a perfect match.
 
 | At each renderer's native sample positions | Forza Painter | VHOVS |
 | --- | ---: | ---: |
@@ -25,11 +25,11 @@ Each renderer started on a blank transparent canvas. A second renderer independe
 | Clear background pixels painted above 10% opacity | 1,277 | **0** |
 | Visible source pixels left entirely unpainted | **474** | 1,691 |
 
-VHOVS preserved the outer silhouette and scored better on faces and high-contrast edges. It left more small gaps inside the art. On white, its visible-art RGB error was 7.26% higher. At quarter size, full-frame RGB error was 0.46% higher. That makes light paint a useful next test.
+VHOVS kept the outline clean and did better on faces and strong edges. Forza Painter left fewer small gaps inside the art. On a white background, VHOVS had 7.26% more visible-art RGB error. At quarter size, its full-frame error was 0.46% higher. If your car is a light color, check the gaps before you commit.
 
 ## Sampling changes the result
 
-Forza Painter samples at half pixels and this VHOVS version samples at integers. To compare them at the same positions, we redrew both saved stacks on each grid. The numbers below are visible-art RGB error on gray, on the same 0–255 scale as above.
+Forza Painter samples at half pixels and this VHOVS version samples at integers. So I redrew both on each grid. These numbers are visible-art RGB error on gray, same scale as above.
 
 | Sample positions | Forza Painter | VHOVS |
 | --- | ---: | ---: |
@@ -38,12 +38,12 @@ Forza Painter samples at half pixels and this VHOVS version samples at integers.
 | Integer with 4 × 4 smoothing | 15.859 | **14.814** |
 | Half pixel with 4 × 4 smoothing | **14.918** | 16.298 |
 
-Moving the grid by half a pixel flipped the result even with smoothing. VHOVS had 4.09% lower error at integer positions and 11.91% higher error at half pixels before smoothing. To check which result better predicts the game, compare the same two designs at equal size on the same panel, especially around lettering and narrow gaps.
+Half a pixel was enough to flip the winner, even with smoothing. Before smoothing, VHOVS had 4.09% less error on whole pixels and 11.91% more on half pixels. I haven’t compared the two inside the game, so don’t read this as proof of which looks better on a car.
 
 ## Where to spend the next layer
 
-Of 2,500 VHOVS ellipses, eleven were completely hidden at native resolution. Removing those eleven in memory changed four pixels on the half-pixel grid and 26 under 4 × 4 smoothing. Only three were hidden on every tested grid. Pruning from one preview can damage a design at another scale.
+Eleven of the 2,500 VHOVS layers were completely hidden at full size. Deleting them sounds free, but it changed four pixels on the half-pixel grid and 26 with smoothing. Only three were hidden on every grid, so cutting layers based on one preview can hurt the design at another size.
 
-A better experiment is to spend less search time where flat colors already match, then direct new candidates to visible errors around eyes, edges and lettering. Transparent holes need explicit protection. A small number of base fills may help simple regions. This remains a hypothesis.
+The better idea is to spend less time where flat colors already match and more around eyes, edges and lettering.
 
-[Machine-readable results](results.json) · [Run the CPU tools from source](../DEVELOPMENT.md)
+[Raw numbers](results.json) · [Run it from source](../DEVELOPMENT.md)
