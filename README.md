@@ -4,7 +4,7 @@
 
 Turn a picture into one editable vinyl group for Forza Horizon 6. A detailed 2,500-layer design takes **under a minute** on my desktop, even without the graphics card.
 
-**[Download for Windows · v1.0 build25](https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/download/v1.0.25/VHOVS-1.0-Build-25.zip)** · [Guide](desktop.md) · [Try the sample in your browser](https://madvillainwill.github.io/VHO-ViNYL-SHOP/)
+**[Download for Windows · v1.0 build25](https://github.com/madvillainwill/VHO-ViNYL-SHOP/releases/download/v1.0.25/VHOVS-1.0-Build-25.zip)** · [Guide](desktop.md) · [Try the sample in your browser](https://madvillainwill.github.io/VHO-ViNYL-SHOP/)
 
 ## Why it's fast
 
@@ -15,7 +15,7 @@ Turn a picture into one editable vinyl group for Forza Horizon 6. A detailed 2,5
 
 ## How long it takes
 
-Allow this much time for a detailed illustration. My own runs finished faster.
+Plan on about this long for a detailed illustration. I rounded up, so yours may finish sooner on similar hardware.
 
 | Setting | Desktop CPU<br>Ryzen 7 5800X | Desktop GPU<br>RTX 4070 Ti |
 | --- | ---: | ---: |
@@ -52,7 +52,7 @@ Importing replaces the vinyl group you have open, and it can't be undone. Save a
 
 ## Help
 
-[Guide](desktop.md) · [What changed](CHANGELOG.md) · [Discord](https://discord.gg/JWDcbVCrRS) · [Report a bug](https://github.com/madvillainwill/VHO-Vinyl-Shop/issues/new?template=bug-report.yml)
+[Guide](desktop.md) · [What changed](CHANGELOG.md) · [Discord](https://discord.gg/JWDcbVCrRS) · [Report a bug](https://github.com/madvillainwill/VHO-ViNYL-SHOP/issues/new?template=bug-report.yml)
 
 ## Credits
 
