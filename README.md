@@ -1,5 +1,7 @@
 # VHO Vinyl Shop
 
+![ViBECHECK Customs retro automotive garage, featuring the Skyline, Altezza and GReddy 240SX](docs/examples/vibecheck-customs.png)
+
 Turn a transparent PNG into one editable vinyl group for Forza Horizon 6. Preview the layers and save your design with the game closed.
 
 **[Download for Windows · Build 25](https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/download/v1.0.25/VHOVS-1.0-Build-25.zip)** · [Illustrated guide](desktop.md) · [Try the interactive sample](https://madvillainwill.github.io/VHO-Vinyl-Shop/) · [What changed](CHANGELOG.md)
