@@ -1,14 +1,15 @@
-# Changelog
+# What changed
 
 ## VHO - ViNYL SHOP v1.0 build25
 
-- Prepare artwork with crop, resize, flips, grayscale, brush cleanup and background cutout. Save a new PNG before rendering.
-- Resume a paused design and adjust Finish effects on a separate version. The library checks that each preview matches its layers.
-- Recovery remembers confirmed imports. Check the actual in-game group before confirming any uncertain transfer.
-- Diagnostics use shorter temporary paths to prevent a startup failure during checks.
+- Added **Prepare**, so you can crop, resize, flip, clean up and cut the background out of a picture before you render it.
+- You can pick a paused design back up. **Finish** effects are saved as their own version, so the original stays put.
+- The library makes sure each preview matches its layers.
+- Recovery remembers imports you confirmed. If one looks uncertain, check the group in the game before you confirm it.
+- Fixed a startup failure during checks, caused by temporary file paths that were too long.
 
-Windows needs compatible HEIF and HEVC codecs for HEIC files.
+To open HEIC files, Windows needs compatible HEIF and HEVC codecs.
 
-## 0.4.0-experimental.1
+## VHO - ViNYL SHOP v0.4
 
-The previous preview introduced areas and the layer heat map. [Earlier notes](https://github.com/madvillainwill/VHO-Vinyl-Shop/blob/73cae47b53138632aee9afde5b8ef51315a7eb41/CHANGELOG.md)
+The first version with areas and the layer heat map. [Older notes](https://github.com/madvillainwill/VHO-ViNYL-SHOP/blob/73cae47b53138632aee9afde5b8ef51315a7eb41/CHANGELOG.md)
