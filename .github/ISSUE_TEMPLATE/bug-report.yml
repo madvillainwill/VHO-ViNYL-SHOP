@@ -1,10 +1,10 @@
 name: Report a VHOVS bug
-description: Tell me what happened on your PC, even if it only happened once.
+description: Tell me what happened on your PC.
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for testing VHO Vinyl Shop! Every bug report helps. **This report is public.** Remove personal information from text and screenshots. Please leave out saves and account details.
+        **This report is public.** Remove personal information from text and screenshots. Please leave out saves and account details.
         Prefer to chat? [Join the Discord](https://discord.gg/JWDcbVCrRS).
   - type: textarea
     id: problem
@@ -18,7 +18,7 @@ body:
     id: version
     attributes:
       label: VHOVS version
-      placeholder: "e.g. 1.0 Build 25"
+      placeholder: "e.g. v1.0 build25"
   - type: textarea
     id: steps
     attributes:
@@ -29,8 +29,3 @@ body:
     attributes:
       label: PC specs
       description: Share whatever you know about your CPU, GPU, RAM and Windows version.
-  - type: input
-    id: credit
-    attributes:
-      label: Launcher credit (optional)
-      description: Pre-release testers will be credited in the launcher. Enter your preferred public alias, or write “no credit” to opt out.

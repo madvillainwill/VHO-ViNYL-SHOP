@@ -1,6 +1,6 @@
-# VHO Vinyl Shop for Windows
+# VHO - ViNYL SHOP for Windows
 
-1. [Download Build 25](https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/download/v1.0.25/VHOVS-1.0-Build-25.zip). Right-click the ZIP and choose **Extract All** into a new folder.
+1. [Download v1.0 build25](https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/download/v1.0.25/VHOVS-1.0-Build-25.zip). Right-click the ZIP and choose **Extract All** into a new folder.
 2. Open **VHOVS.exe** and check the publisher is **vibecheck, LLC**. The app sets itself up on first launch. CPU mode works without extra software.
 3. Choose **Sample** or **Open artwork** and select a transparent PNG. Try **Quick** with **100 layers**, then **Generate vinyl**.
 
@@ -12,7 +12,7 @@ Keep your original artwork and the entire project folder. **Save & Exit** keeps 
 
 ## Prepare artwork
 
-For a clean transparent PNG, skip this step. To crop or clean an image, choose **Prepare**, save a new PNG and choose **Use for render**. **Finish** saves edits as separate versions. For HEIC or HEIF files, Windows needs compatible HEIF and HEVC codecs.
+Skip this step if your PNG is already transparent. Otherwise choose **Prepare**. **Remove edge background** clears a plain background, starting from the edges of the picture. Raise **Tolerance** if some is left, and use **Erase** or **Restore** for small fixes. You can also crop, resize, flip or make it black and white. Choose **Use for render** when you are done. After rendering, **Finish** can add an outline and a drop shadow. Both start black and use a few extra layers. Edits are saved as separate versions. For HEIC or HEIF files, Windows needs compatible HEIF and HEVC codecs.
 
 ## Layer heat map
 
@@ -29,7 +29,7 @@ If outlines overlap, the last area takes priority. Automatic detection may requi
 
 ## Optional FH6 import
 
-**The importer changes the group open in the editor.** It cannot roll back a transfer. Keep your original saved separately. The offline tests verified checks and simulated responses. A real transfer followed by save and reload still needs a gameplay test.
+**The importer changes the group open in the editor.** It cannot roll back a transfer. Keep your original saved separately.
 
 1. Close any other vinyl importers. In Create Vinyl Group, load a disposable copy of a saved sphere template. Ungroup it fully and check the displayed count.
 2. In VHOVS, choose **Output → Import to FH6** or press **Ctrl+I**. Refresh the session if you opened the dialog before the editor.
@@ -67,9 +67,9 @@ Coverage counts painted source pixels, not color accuracy. Small features can st
 Check **Properties → Digital Signatures** on **VHOVS.exe**. Look for **vibecheck, LLC** and a valid signature. If it differs, leave the file closed and get a fresh copy from [Releases](https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/latest).
 
 <details>
-<summary>Optional PowerShell checks for Build 25</summary>
+<summary>Optional PowerShell checks for build25</summary>
 
-Open PowerShell in the folder containing the ZIP. For **1.0 Build 25**, the following check should return `True`.
+Open PowerShell in the folder containing the ZIP. For **v1.0 build25**, the following check should return `True`.
 
 ```powershell
 $zip = '.\VHOVS-1.0-Build-25.zip'
