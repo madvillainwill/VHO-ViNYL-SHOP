@@ -18,7 +18,7 @@ body:
     id: version
     attributes:
       label: VHOVS version
-      placeholder: "e.g. v1.0 build25"
+      placeholder: "e.g. v1.0 b25"
   - type: textarea
     id: steps
     attributes:

@@ -1,6 +1,6 @@
 # What changed
 
-## VHO - ViNYL SHOP v1.0 build25
+## VHO - ViNYL SHOP - v1.0 b25
 
 - Added **Prepare**, so you can crop, resize, flip, clean up and cut the background out of a picture before you render it.
 - You can pick a paused design back up. **Finish** effects are saved as their own version, so the original stays put.

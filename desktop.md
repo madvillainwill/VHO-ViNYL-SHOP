@@ -2,7 +2,7 @@
 
 This covers everything from your first render to getting the design into FH6. Just want to try it? The first three steps are enough.
 
-1. [Download v1.0 build25](https://github.com/madvillainwill/VHO-ViNYL-SHOP/releases/download/v1.0.25/VHOVS-1.0-Build-25.zip). Right-click the ZIP and choose **Extract All** into a new folder.
+1. [Download v1.0 b25](https://github.com/madvillainwill/VHO-ViNYL-SHOP/releases/download/v1.0.25/VHOVS-1.0-Build-25.zip). Right-click the ZIP and choose **Extract All** into a new folder.
 2. Open **VHOVS.exe** and check the publisher is **vibecheck, LLC**. The app sets itself up on first launch. CPU mode works without extra software.
 3. Choose **Sample** or **Open artwork** and select a transparent PNG. Try **Quick** with **100 layers**, then **Generate vinyl**.
 
@@ -69,9 +69,9 @@ Coverage only tells you how much of the picture got painted, not how close the c
 Check **Properties → Digital Signatures** on **VHOVS.exe**. Look for **vibecheck, LLC** and a valid signature. If it says anything else, don’t open it. Get a fresh copy from [Releases](https://github.com/madvillainwill/VHO-ViNYL-SHOP/releases/latest).
 
 <details>
-<summary>Optional PowerShell checks for build25</summary>
+<summary>Optional PowerShell checks for b25</summary>
 
-Open PowerShell in the folder containing the ZIP. For **v1.0 build25**, the following check should return `True`.
+Open PowerShell in the folder containing the ZIP. For **v1.0 b25**, the following check should return `True`.
 
 ```powershell
 $zip = '.\VHOVS-1.0-Build-25.zip'
