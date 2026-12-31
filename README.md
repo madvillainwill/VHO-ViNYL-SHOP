@@ -4,7 +4,7 @@
 
 Turn a picture into one editable vinyl group for Forza Horizon 6. A detailed 2,500-layer design takes **under a minute** on my desktop, even without the graphics card.
 
-**[Download for Windows · v1.0 build25](https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/download/v1.0.25/VHOVS-1.0-Build-25.zip)** · [Guide](desktop.md) · [Try the sample in your browser](https://madvillainwill.github.io/VHO-Vinyl-Shop/)
+**[Download for Windows · v1.0 build25](https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/download/v1.0.25/VHOVS-1.0-Build-25.zip)** · [Guide](desktop.md) · [Try the sample in your browser](https://madvillainwill.github.io/VHO-ViNYL-SHOP/)
 
 ## Why it's fast
 
