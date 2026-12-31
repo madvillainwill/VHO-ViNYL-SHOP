@@ -1,14 +1,16 @@
-# VHO - ViNYL SHOP for Windows
+# How to use VHO - ViNYL SHOP
 
-1. [Download v1.0 build25](https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/download/v1.0.25/VHOVS-1.0-Build-25.zip). Right-click the ZIP and choose **Extract All** into a new folder.
+This covers everything from your first render to getting the design into FH6. Just want to try it? The first three steps are enough.
+
+1. [Download v1.0 build25](https://github.com/madvillainwill/VHO-ViNYL-SHOP/releases/download/v1.0.25/VHOVS-1.0-Build-25.zip). Right-click the ZIP and choose **Extract All** into a new folder.
 2. Open **VHOVS.exe** and check the publisher is **vibecheck, LLC**. The app sets itself up on first launch. CPU mode works without extra software.
 3. Choose **Sample** or **Open artwork** and select a transparent PNG. Try **Quick** with **100 layers**, then **Generate vinyl**.
 
-Check **Side by side** and **Edges**. Switch to **Balanced** for finer detail. Use **Save JSON** for the editable layers and **Save PNG** for a preview. You can do all of this with FH6 closed.
+Look it over in **Side by side** and **Edges**. If you want finer detail, switch to **Balanced** and run it again. **Save JSON** keeps the editable layers and **Save PNG** gives you a picture. FH6 can stay closed for all of this.
 
 ## Save and recover
 
-Keep your original artwork and the entire project folder. **Save & Exit** keeps a recovery copy. **Resume** opens a paused project. **File → Previous recovery** opens older sessions. **Generate vinyl** starts a new project.
+Hang on to your original artwork and the whole project folder. **Save & Exit** keeps a recovery copy. **Resume** opens a paused project. **File → Previous recovery** opens older sessions. **Generate vinyl** starts a new project.
 
 ## Prepare artwork
 
@@ -16,10 +18,10 @@ Skip this step if your PNG is already transparent. Otherwise choose **Prepare**.
 
 ## Layer heat map
 
-Skip this for a simple logo. For faces, hands or lettering, give the most important areas more layers. Warmer colors show more layers per visible pixel. The overlay stays out of your export.
+Skip this for a simple logo. It’s for faces, hands and lettering, so those areas get more of your layers. Warmer colors mean more layers per visible pixel. The colors are only a guide and never end up in your export.
 
-1. Open a transparent PNG, set the total number of layers and choose **Layer heat map**. Suggestions for anime faces and hands run locally. Check them, especially on photos or logos.
-2. Select any row to rename it or type a new count. Use **Redraw selected** to correct its outline. **Remove** returns those layers to the remaining artwork.
+1. Open a transparent PNG, set the total number of layers and choose **Layer heat map**. It looks for anime faces and hands on your own PC. Give its picks a quick check, especially on photos or logos.
+2. Select any row to rename it or type a new count. Use **Redraw selected** to fix its outline. **Remove** returns those layers to the remaining artwork.
 3. Drag a **Box** for a simple area or trace an outline with **Lasso**. A new area gets up to 10% of the total from the remaining budget. Change it as needed.
 4. Check **Rest of artwork**. Lower a count if the total is too high. Choose **Apply areas**, then **Generate vinyl**. Use **Show project files** to compare planned and actual counts in `areas.json`.
 
@@ -29,7 +31,7 @@ If outlines overlap, the last area takes priority. Automatic detection may requi
 
 ## Optional FH6 import
 
-**The importer changes the group open in the editor.** It cannot roll back a transfer. Keep your original saved separately.
+**Importing replaces the group you have open, and there is no undo.** Save your original separately first.
 
 1. Close any other vinyl importers. In Create Vinyl Group, load a disposable copy of a saved sphere template. Ungroup it fully and check the displayed count.
 2. In VHOVS, choose **Output → Import to FH6** or press **Ctrl+I**. Refresh the session if you opened the dialog before the editor.
@@ -42,11 +44,11 @@ The Windows package includes the standard import workflow and unmodified backend
 ## Performance
 
 <details>
-<summary>Optional CUDA setup and measured render times</summary>
+<summary>GPU setup and my render times</summary>
 
-The optional CUDA path targets an RTX 4070 Ti with a compatible local CUDA-enabled PyTorch installation for Python 3.14. If you use a nonstandard installation, `VHO_TORCH_PATH` can point to the trusted site-packages folder. This download includes no GPU drivers or PyTorch package.
+GPU mode uses CUDA and is built around the RTX 4070 Ti. You need Python 3.14 with a CUDA version of PyTorch, and neither that nor the GPU drivers come with the download. If PyTorch lives somewhere unusual, point `VHO_TORCH_PATH` at its site-packages folder. Only use a folder you trust.
 
-**Leave the selected processor alone for your first run.** For more definition on a supported CUDA system, try Balanced with areas and 12 passes. Increase to 60 only if actual-size details need it. CPU mode has no CUDA refinement passes.
+**Leave the selected processor alone for your first run.** After that, if you have a supported GPU and want more definition, try Balanced with areas and 12 passes. Go up to 60 only if the details still look soft at actual size. CPU mode does not have these passes.
 
 ![Real-time view of a CUDA render with the elapsed timer and layer counter](docs/examples/jojo-live.gif)
 
@@ -56,15 +58,15 @@ The optional CUDA path targets an RTX 4070 Ti with a compatible local CUDA-enabl
 | Signed CUDA build with pause and resume | 19.52 s | 99.83% | 0 |
 | Signed CPU build with pause and resume | 45.99 s | 99.79% | 0 |
 
-One 1,716 × 800 transparent illustration, 2,500 opaque ellipses, Balanced, Windows 11, Ryzen 7 5800X, RTX 4070 Ti 12 GB and 32 GB RAM. The recorded render starts with the area plan already set. The GIF samples the live preview at its measured intervals and holds the last frame for 2.4 seconds. Both signed checks pause after layer 501 and reload the checkpoint. The signed CUDA build reproduced the recording’s JSON byte for byte. The times exclude preparation of the artwork, detection, manual adjustments and FH6 import.
+I ran these on Windows 11 with a Ryzen 7 5800X, an RTX 4070 Ti 12 GB and 32 GB of RAM. Each one is the same 1,716 × 800 illustration on Balanced with 2,500 layers. The areas were already set before the recording. Both signed runs were paused after layer 501 and reloaded, and the signed GPU run saved exactly the same layers as the recording. The times cover the render only, so add your own time for prepping artwork, setting areas and importing.
 
-Coverage counts painted source pixels, not color accuracy. Small features can still soften. The app redraws the exported layers for comparison. Inspect both **Edges** and **Side by side**. A single desktop does not predict laptop performance.
+Coverage only tells you how much of the picture got painted, not how close the colors are. Small features can still go soft, so check **Edges** and **Side by side**. This is one desktop, and a laptop will be different.
 
 </details>
 
 ## Verify the download
 
-Check **Properties → Digital Signatures** on **VHOVS.exe**. Look for **vibecheck, LLC** and a valid signature. If it differs, leave the file closed and get a fresh copy from [Releases](https://github.com/madvillainwill/VHO-Vinyl-Shop/releases/latest).
+Check **Properties → Digital Signatures** on **VHOVS.exe**. Look for **vibecheck, LLC** and a valid signature. If it says anything else, don’t open it. Get a fresh copy from [Releases](https://github.com/madvillainwill/VHO-ViNYL-SHOP/releases/latest).
 
 <details>
 <summary>Optional PowerShell checks for build25</summary>
@@ -88,6 +90,6 @@ Look for **Valid** and **vibecheck, LLC**. If the hash or signature differs, lea
 
 </details>
 
-[Report a VHOVS bug](https://github.com/madvillainwill/VHO-Vinyl-Shop/issues/new?template=bug-report.yml) · [Join the Discord](https://discord.gg/JWDcbVCrRS)
+[Report a VHOVS bug](https://github.com/madvillainwill/VHO-ViNYL-SHOP/issues/new?template=bug-report.yml) · [Join the Discord](https://discord.gg/JWDcbVCrRS)
 
 Keep account details, game saves and other players’ names out of public reports.
