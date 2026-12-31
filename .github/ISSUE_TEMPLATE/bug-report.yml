@@ -1,5 +1,5 @@
 name: Report a VHOVS bug
-description: Tell us what happened on your PC, even if it only happened once.
+description: Tell me what happened on your PC, even if it only happened once.
 body:
   - type: markdown
     attributes:
@@ -22,7 +22,7 @@ body:
   - type: textarea
     id: steps
     attributes:
-      label: How can we reproduce it?
+      label: How can I reproduce it?
       description: Include the image dimensions, layer budget, preset and CPU or GPU mode if known. A screenshot or exact error message helps.
   - type: input
     id: system

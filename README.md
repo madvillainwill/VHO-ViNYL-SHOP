@@ -20,7 +20,7 @@ Turn a transparent PNG into one editable vinyl group for Forza Horizon 6. Previe
 
 ## Help test VHO Vinyl Shop
 
-[Report a VHOVS bug](https://github.com/madvillainwill/VHO-Vinyl-Shop/issues/new?template=bug-report.yml) or [join the Discord](https://discord.gg/JWDcbVCrRS). Include your build, layer count and CPU or GPU mode. Keep account details and saves private. **Pre-launch testers get a credit in the VHOVS launcher.** Tell us which name to use or ask to stay anonymous.
+[Report a VHOVS bug](https://github.com/madvillainwill/VHO-Vinyl-Shop/issues/new?template=bug-report.yml) or [join the Discord](https://discord.gg/JWDcbVCrRS). Include your build, layer count and CPU or GPU mode. Keep account details and saves private. **Pre-launch testers get a credit in the VHOVS launcher.** Tell me which name to use or ask to stay anonymous.
 
 ## Credits
 
