@@ -17,19 +17,19 @@ Turn a picture into one editable vinyl group for Forza Horizon 6. A detailed 2,5
 
 Plan on about this long for a detailed illustration. I rounded up, so yours may finish sooner on similar hardware.
 
-| Setting | Desktop CPU<br>Ryzen 7 5800X | Desktop GPU<br>RTX 4070 Ti |
-| --- | ---: | ---: |
-| Quick, 100 layers | 5 seconds | 2 seconds |
-| Balanced, 1,000 layers | 20 seconds | 10 seconds |
-| Balanced, 2,500 layers | 1 minute | 25 seconds |
+| Setting | Laptop CPU<br>Lenovo LOQ | Desktop CPU<br>Ryzen 7 5800X | Desktop GPU<br>RTX 4070 Ti |
+| --- | ---: | ---: | ---: |
+| Quick, 100 layers | 5 seconds | 5 seconds | 2 seconds |
+| Balanced, 1,000 layers | 35 seconds | 20 seconds | 10 seconds |
+| Balanced, 2,500 layers | 1 min 15 sec | 1 minute | 25 seconds |
 
-| Desktop CPU | Desktop GPU |
-| --- | --- |
-| ![2,500 layers on a Ryzen 7 5800X, with a running clock](docs/examples/desktop-cpu-balanced-2500.gif) | ![2,500 layers on an RTX 4070 Ti, with a running clock](docs/examples/desktop-cuda-balanced-2500.gif) |
+| Laptop CPU | Desktop CPU | Desktop GPU |
+| --- | --- | --- |
+| ![2,500 layers on a Lenovo LOQ laptop, with a running clock](docs/examples/laptop-cpu-balanced-2500.gif) | ![2,500 layers on a Ryzen 7 5800X, with a running clock](docs/examples/desktop-cpu-balanced-2500.gif) | ![2,500 layers on an RTX 4070 Ti, with a running clock](docs/examples/desktop-cuda-balanced-2500.gif) |
 
 The clock shows real time. Playback is sped up.
 
-**CPU or GPU?** Each design uses one or the other. CPU mode works on any 64-bit Windows PC with nothing else to install. GPU mode currently supports the RTX 4070 Ti and needs a separate PyTorch install. It tries more shapes per layer and still finishes sooner. [GPU setup](desktop.md#performance)
+**CPU or GPU?** Each design uses one or the other. CPU mode works on any 64-bit Windows PC with nothing else to install. GPU mode currently supports the RTX 4070 Ti and needs a separate PyTorch install. There it tries more shapes per layer and still finishes sooner than the CPU. My laptop's RTX 4050 isn't supported yet, and in my trial runs it took about as long as the laptop's CPU, or longer. [GPU setup](desktop.md#performance)
 
 ## Put the detail where it counts
 
